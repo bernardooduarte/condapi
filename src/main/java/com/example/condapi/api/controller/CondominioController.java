@@ -11,7 +11,7 @@ import com.example.condapi.model.entity.Condominio;
 import com.example.condapi.model.entity.Porteiro;
 import com.example.condapi.model.entity.PrestadorServico;
 import com.example.condapi.service.CondominioService;
-import io.swagger.annotations.Api;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -24,7 +24,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequiredArgsConstructor
-@Api("API de Condomínio")
+@Tag(name = "API de Condomínio")
 @CrossOrigin
 @RequestMapping("/api/v1/condominios")
 

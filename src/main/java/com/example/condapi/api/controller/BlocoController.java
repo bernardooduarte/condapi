@@ -10,9 +10,9 @@ import com.example.condapi.model.entity.Unidade;
 import com.example.condapi.service.BlocoService;
 import com.example.condapi.service.CondominioService;
 import com.example.condapi.service.UnidadeService;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiResponse;
-import io.swagger.annotations.ApiResponses;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -40,10 +40,10 @@ public class BlocoController {
     }
 
     @GetMapping("/{id}")
-    @ApiOperation("Obter detalhes de um bloco")
+    @Operation(summary = "Obter detalhes de um bloco")
     @ApiResponses({
-            @ApiResponse(code = 200, message = "Bloco encontrado"),
-            @ApiResponse(code = 404, message = "Bloco não encontrado")
+            @ApiResponse(responseCode = "200", description = "Bloco encontrado"),
+            @ApiResponse(responseCode = "404", description = "Bloco não encontrado")
     })
     public ResponseEntity get(@PathVariable("id") Long id) {
         Optional<Bloco> bloco = service.getBlocoById(id);

@@ -10,10 +10,10 @@ import com.example.condapi.service.MoradorUnidadeService;
 import com.example.condapi.service.RequisicaoObraService;
 import com.example.condapi.service.MoradorService;
 import com.example.condapi.service.UnidadeService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiResponse;
-import io.swagger.annotations.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequiredArgsConstructor
-@Api("API de Requisições de Obra")
+@Tag(name = "API de Requisições de Obra")
 @CrossOrigin
 @RequestMapping("/api/v1/requisicoesObras")
 
@@ -41,10 +41,10 @@ public class RequisicaoObraController {
     }
 
     @GetMapping("/{id}")
-    @ApiOperation("Obter detalhes de uma requisição de obra")
+    @Operation(summary = "Obter detalhes de uma requisição de obra")
     @ApiResponses({
-            @ApiResponse(code = 200, message = "Requisição encontrada"),
-            @ApiResponse(code = 404, message = "Requisição não encontrada")
+            @ApiResponse(responseCode = "200", description = "Requisição encontrada"),
+            @ApiResponse(responseCode = "404", description = "Requisição não encontrada")
     })
     public ResponseEntity get(@PathVariable("id") Long id) {
         Optional<RequisicaoObra> requisicaoObra = service.getRequisicaoObraById(id);

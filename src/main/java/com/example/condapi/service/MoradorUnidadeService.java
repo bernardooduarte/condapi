@@ -5,7 +5,7 @@ import com.example.condapi.model.entity.*;
 import com.example.condapi.model.repository.MoradorUnidadeRepository;
 import org.springframework.stereotype.Service;
 
-import javax.transaction.Transactional;
+import jakarta.transaction.Transactional;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
