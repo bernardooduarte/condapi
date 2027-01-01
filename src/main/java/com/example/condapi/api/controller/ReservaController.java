@@ -5,10 +5,10 @@ import com.example.condapi.api.dto.ReservaDTO;
 import com.example.condapi.exception.RegraNegocioException;
 import com.example.condapi.model.entity.*;
 import com.example.condapi.service.*;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiResponse;
-import io.swagger.annotations.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequiredArgsConstructor
-@Api("API de Reservas")
+@Tag(name = "API de Reservas")
 @CrossOrigin
 @RequestMapping("/api/v1/reservas")
 public class ReservaController {
@@ -36,10 +36,10 @@ public class ReservaController {
     }
 
     @GetMapping("/{id}")
-    @ApiOperation("Obter detalhes de uma reserva")
+    @Operation(summary = "Obter detalhes de uma reserva")
     @ApiResponses({
-            @ApiResponse(code = 200, message = "Reserva encontrada"),
-            @ApiResponse(code = 404, message = "Reserva não encontrada")
+            @ApiResponse(responseCode = "200", description = "Reserva encontrada"),
+            @ApiResponse(responseCode = "404", description = "Reserva não encontrada")
     })
     public ResponseEntity get(@PathVariable("id") Long id) {
         Optional<Reserva> reserva = service.getReservaById(id);

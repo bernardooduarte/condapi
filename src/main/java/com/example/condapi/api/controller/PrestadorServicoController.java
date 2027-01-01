@@ -6,10 +6,10 @@ import com.example.condapi.model.entity.*;
 import com.example.condapi.service.CondominioService;
 import com.example.condapi.service.PrestadorServicoService;
 import com.example.condapi.service.UnidadeService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiResponse;
-import io.swagger.annotations.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequiredArgsConstructor
-@Api("API de Prestadores de Serviço")
+@Tag(name = "API de Prestadores de Serviço")
 @CrossOrigin
 @RequestMapping("/api/v1/prestadoresServicos")
 
@@ -40,10 +40,10 @@ public class PrestadorServicoController {
     }
 
     @GetMapping("/{id}")
-    @ApiOperation("Obter detalhes de um prestador de serviço")
+    @Operation(summary = "Obter detalhes de um prestador de serviço")
     @ApiResponses({
-                @ApiResponse(code = 200, message = "Prestador de serviço encontrado"),
-                @ApiResponse(code = 404, message = "Prestador de serviço não encontrado")
+                @ApiResponse(responseCode = "200", description = "Prestador de serviço encontrado"),
+                @ApiResponse(responseCode = "404", description = "Prestador de serviço não encontrado")
     })
     public ResponseEntity get(@PathVariable("id") Long id) {
         Optional<PrestadorServico> prestadorServico = service.getPrestadorServicoById(id);

@@ -10,10 +10,10 @@ import com.example.condapi.model.entity.PrestadorServico;
 import com.example.condapi.service.CondominioService;
 import com.example.condapi.service.EncomendaService;
 import com.example.condapi.service.PorteiroService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiResponse;
-import io.swagger.annotations.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -27,7 +27,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequiredArgsConstructor
-@Api("API de Porteiros")
+@Tag(name = "API de Porteiros")
 @CrossOrigin
 @RequestMapping("/api/v1/porteiros")
 
@@ -42,10 +42,10 @@ public class PorteiroController {
     }
 
     @GetMapping("/{id}")
-    @ApiOperation("Obter detalhes de um porteiro")
+    @Operation(summary = "Obter detalhes de um porteiro")
     @ApiResponses({
-            @ApiResponse(code = 200, message = "Porteiro encontrado"),
-            @ApiResponse(code = 404, message = "Porteiro não encontrado")
+            @ApiResponse(responseCode = "200", description = "Porteiro encontrado"),
+            @ApiResponse(responseCode = "404", description = "Porteiro não encontrado")
     })
     public ResponseEntity get(@PathVariable("id") Long id) {
         Optional<Porteiro> porteiro = service.getPorteiroById(id);

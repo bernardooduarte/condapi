@@ -7,7 +7,7 @@ import com.example.condapi.model.entity.Reserva;
 import com.example.condapi.model.repository.ReservaRepository;
 import org.springframework.stereotype.Service;
 
-import javax.transaction.Transactional;
+import jakarta.transaction.Transactional;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;

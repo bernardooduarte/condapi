@@ -6,10 +6,10 @@ import com.example.condapi.model.entity.Morador;
 import com.example.condapi.model.entity.Unidade;
 import com.example.condapi.service.MoradorService;
 import com.example.condapi.service.UnidadeService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiResponse;
-import io.swagger.annotations.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequiredArgsConstructor
-@Api("API de Morador")
+@Tag(name = "API de Morador")
 @CrossOrigin
 @RequestMapping("/api/v1/moradores")
 
@@ -36,10 +36,10 @@ public class MoradorController {
     }
 
     @GetMapping("/{id}")
-    @ApiOperation("Obter detalhes de um morador")
+    @Operation(summary = "Obter detalhes de um morador")
     @ApiResponses({
-            @ApiResponse(code = 200, message = "Morador encontrado"),
-            @ApiResponse(code = 404, message = "Morador não encontrado")
+            @ApiResponse(responseCode = "200", description = "Morador encontrado"),
+            @ApiResponse(responseCode = "404", description = "Morador não encontrado")
     })
     public ResponseEntity get(@PathVariable("id") Long id) {
         Optional<Morador> morador = service.getMoradorById(id);

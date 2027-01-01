@@ -6,10 +6,10 @@ import com.example.condapi.model.entity.*;
 import com.example.condapi.service.MoradorService;
 import com.example.condapi.service.MoradorUnidadeService;
 import com.example.condapi.service.UnidadeService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiResponse;
-import io.swagger.annotations.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequiredArgsConstructor
-@Api("API da associação Morador/Unidade")
+@Tag(name = "API da associação Morador/Unidade")
 @CrossOrigin
 @RequestMapping("/api/v1/moradoresUnidades")
 public class MoradorUnidadeController {
@@ -38,10 +38,10 @@ public class MoradorUnidadeController {
     }
 
     @GetMapping("/{id}")
-    @ApiOperation("Obter detalhes de uma associação")
+    @Operation(summary = "Obter detalhes de uma associação")
     @ApiResponses({
-            @ApiResponse(code = 200, message = "Associação encontrada"),
-            @ApiResponse(code = 404, message = "Associação não encontrada")
+            @ApiResponse(responseCode = "200", description = "Associação encontrada"),
+            @ApiResponse(responseCode = "404", description = "Associação não encontrada")
     })
     public ResponseEntity get(@PathVariable("id") Long id) {
         Optional<MoradorUnidade> moradorUnidade = service.getMoradorUnidadeById(id);

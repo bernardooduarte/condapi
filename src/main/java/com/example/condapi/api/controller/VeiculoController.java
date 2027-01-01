@@ -9,10 +9,10 @@ import com.example.condapi.model.entity.Unidade;
 import com.example.condapi.model.entity.Veiculo;
 import com.example.condapi.service.MoradorUnidadeService;
 import com.example.condapi.service.VeiculoService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiResponse;
-import io.swagger.annotations.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequiredArgsConstructor
-@Api("API de Veículos")
+@Tag(name = "API de Veículos")
 @CrossOrigin
 @RequestMapping("/api/v1/veiculos")
 
@@ -41,10 +41,10 @@ public class VeiculoController {
     }
 
     @GetMapping("/{id}")
-    @ApiOperation("Obter detalhes de um veículo")
+    @Operation(summary = "Obter detalhes de um veículo")
     @ApiResponses({
-            @ApiResponse(code = 200, message = "Veículo encontrado"),
-            @ApiResponse(code = 404, message = "Veículo não encontrado")
+            @ApiResponse(responseCode = "200", description = "Veículo encontrado"),
+            @ApiResponse(responseCode = "404", description = "Veículo não encontrado")
     })
 
     public ResponseEntity get(@PathVariable("id") Long id) {

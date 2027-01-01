@@ -8,7 +8,7 @@ import com.example.condapi.model.entity.Veiculo;
 import com.example.condapi.model.repository.VeiculoRepository;
 import org.springframework.stereotype.Service;
 
-import javax.transaction.Transactional;
+import jakarta.transaction.Transactional;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;

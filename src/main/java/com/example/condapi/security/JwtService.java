@@ -4,13 +4,15 @@ import com.example.condapi.model.entity.Usuario;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import javax.crypto.SecretKey;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.util.Base64;
 import java.util.Date;
 
 @Service
@@ -30,18 +32,23 @@ public class JwtService {
 
         return Jwts
                 .builder()
-                .setSubject(usuario.getLogin())
-                .setExpiration(data)
-                .signWith( SignatureAlgorithm.HS512, chaveAssinatura )
+                .subject(usuario.getLogin())
+                .expiration(data)
+                .signWith(chave(), Jwts.SIG.HS512)
                 .compact();
+    }
+
+    private SecretKey chave() {
+        return Keys.hmacShaKeyFor(Base64.getMimeDecoder().decode(chaveAssinatura));
     }
 
     private Claims obterClaims(String token ) throws ExpiredJwtException {
         return Jwts
                 .parser()
-                .setSigningKey(chaveAssinatura)
-                .parseClaimsJws(token)
-                .getBody();
+                .verifyWith(chave())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
     }
 
     public boolean tokenValido(String token){

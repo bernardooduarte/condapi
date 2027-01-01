@@ -6,10 +6,10 @@ import com.example.condapi.model.entity.AreaComum;
 import com.example.condapi.model.entity.Condominio;
 import com.example.condapi.service.AreaComumService;
 import com.example.condapi.service.CondominioService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiResponse;
-import io.swagger.annotations.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequiredArgsConstructor
-@Api("API de Área Comum")
+@Tag(name = "API de Área Comum")
 @CrossOrigin
 @RequestMapping("/api/v1/areasComuns")
 
@@ -38,10 +38,10 @@ public class AreaComumController {
     }
 
     @GetMapping("/{id}")
-    @ApiOperation("Obter detalhes de uma área comum")
+    @Operation(summary = "Obter detalhes de uma área comum")
     @ApiResponses({
-            @ApiResponse(code = 200, message = "Área comum encontrada"),
-            @ApiResponse(code = 404, message = "Área comum não encontrada")
+            @ApiResponse(responseCode = "200", description = "Área comum encontrada"),
+            @ApiResponse(responseCode = "404", description = "Área comum não encontrada")
     })
     public ResponseEntity get(@PathVariable("id") Long id) {
         Optional<AreaComum> areaComum = service.getAreaComumById(id);
